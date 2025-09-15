@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dove AI Labs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0c0a09;
+            color: #d4d4d4;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #6b21a8, #c026d3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-gradient {
+            background: linear-gradient(90deg, #a855f7, #e879f9);
+            box-shadow: 0 4px 14px 0 rgba(168, 85, 247, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-gradient:hover {
+            box-shadow: 0 6px 20px 0 rgba(168, 85, 247, 0.6);
+            transform: translateY(-2px);
+        }
+        .error-message {
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="bg-stone-950/50 backdrop-blur-sm fixed top-0 w-full z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <img src="https://i.ibb.co/6y4196D/Logo-2-1-purple.png" alt="Dove AI Labs Logo" class="h-8 md:h-10">
+            </a>
+            <nav class="hidden md:flex space-x-6 text-stone-300">
+                <a href="#services" class="hover:text-purple-400 transition-colors">Services</a>
+                <a href="#ai-video" class="hover:text-purple-400 transition-colors">AI Video</a>
+                <a href="#testimonials" class="hover:text-purple-400 transition-colors">Testimonials</a>
+                <a href="subscription.html" class="hover:text-purple-400 transition-colors">Pricing</a>
+                <a href="#contact" class="hover:text-purple-400 transition-colors">Contact</a>
+            </nav>
+            <button id="menu-toggle" class="md:hidden text-stone-300 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M16 18h4" />
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-stone-900/90 text-center py-4 space-y-2">
+            <a href="#services" class="block py-2 text-stone-300 hover:text-purple-400">Services</a>
+            <a href="#ai-video" class="block py-2 text-stone-300 hover:text-purple-400">AI Video</a>
+            <a href="#testimonials" class="block py-2 text-stone-300 hover:text-purple-400">Testimonials</a>
+            <a href="subscription.html" class="block py-2 text-stone-300 hover:text-purple-400">Pricing</a>
+            <a href="#contact" class="block py-2 text-stone-300 hover:text-purple-400">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="h-screen flex items-center justify-center text-center px-4 pt-16" style="background-image: url('https://placehold.co/1920x1080/1c1917/d4d4d4?text=AI+Marketing+Solutions'); background-size: cover; background-position: center;">
+            <div class="bg-black/60 p-8 md:p-12 rounded-2xl backdrop-blur-sm max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-4">
+                    Unlock Your Brand's Potential with <span class="gradient-text">AI-Powered Marketing</span>
+                </h1>
+                <p class="text-lg md:text-xl text-stone-300 mb-8">
+                    We combine creative strategy with cutting-edge artificial intelligence to deliver impactful campaigns that drive growth.
+                </p>
+                <a href="#ai-video" class="btn-gradient px-8 py-3 rounded-full text-white font-semibold">
+                    Try Our Veo3 AI Video Generator
+                </a>
+            </div>
+        </section>
+
+        <!-- AI Video Generation Section -->
+        <section id="ai-video" class="py-20 px-4">
+            <div class="container mx-auto max-w-5xl">
+                <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">
+                    Instantly Create with <span class="gradient-text">Veo3 AI</span>
+                </h2>
+                <p class="text-center text-stone-400 mb-12 max-w-2xl mx-auto">
+                    Transform your ideas into stunning, high-quality videos in seconds. Our integrated Veo3 AI tool is perfect for creating social media ads, product demos, or engaging stories.
+                </p>
+
+                <div class="bg-stone-800 p-8 rounded-2xl shadow-lg border border-stone-700">
+                    <form id="video-form" class="space-y-6">
+                        <div class="flex flex-col">
+                            <label for="video-prompt" class="text-lg font-medium text-stone-300 mb-2">
+                                Describe the video you want to create:
+                            </label>
+                            <textarea id="video-prompt" rows="4" class="p-4 rounded-xl bg-stone-900 border border-stone-700 text-white placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="e.g., 'A hyper-realistic video of a futuristic car driving through a neon-lit cyberpunk city at night.'" maxlength="500"></textarea>
+                            <div class="text-sm text-stone-500 mt-1">
+                                <span id="char-count">0</span>/500 characters
+                            </div>
+                        </div>
+                        
+                        <!-- Error message container -->
+                        <div id="error-message" class="hidden error-message p-4 rounded-xl">
+                            <p id="error-text"></p>
+                        </div>
+
+                        <button type="submit" id="generate-btn" class="w-full btn-gradient px-8 py-4 rounded-xl text-white font-semibold text-lg">
+                            Generate Video
+                        </button>
+                    </form>
+
+                    <div id="video-output" class="mt-12 text-center hidden">
+                        <div id="loading-indicator" class="hidden">
+                            <svg class="animate-spin h-10 w-10 text-purple-500 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <p class="mt-4 text-purple-400 text-lg">Generating your AI video...</p>
+                            <p class="text-sm text-stone-400 mt-2">This may take up to 30 seconds</p>
+                        </div>
+                        
+                        <div id="result-container" class="hidden">
+                            <h3 class="text-2xl font-bold text-white mb-4">Your AI-Generated Video</h3>
+                            <div class="relative w-full rounded-2xl overflow-hidden shadow-2xl">
+                                <img id="generated-video" class="w-full h-auto" src="" alt="Generated AI Video" />
+                                <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                                    <button onclick="copyLink()" class="btn-gradient px-6 py-3 rounded-full text-white font-semibold">
+                                        Copy Link
+                                    </button>
+                                </div>
+                            </div>
+                            <p id="copy-message" class="text-green-500 mt-4 hidden">Link copied to clipboard!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-20 px-4 bg-stone-900">
+            <div class="container mx-auto">
+                <h2 class="text-4xl md:text-5xl font-bold text-center mb-12">
+                    Our <span class="gradient-text">Core Services</span>
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service Card 1 -->
+                    <div class="bg-stone-800 p-8 rounded-2xl shadow-lg border border-stone-700 hover:scale-105 transition-transform duration-300">
+                        <div class="mb-4">
+                            <svg class="h-10 w-10 text-purple-400 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Digital Strategy</h3>
+                        <p class="text-stone-400">Crafting a roadmap for your brand's digital success, from market analysis to campaign planning.</p>
+                    </div>
+                    <!-- Service Card 2 -->
+                    <div class="bg-stone-800 p-8 rounded-2xl shadow-lg border border-stone-700 hover:scale-105 transition-transform duration-300">
+                        <div class="mb-4">
+                            <svg class="h-10 w-10 text-purple-400 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">AI-Driven Content</h3>
+                        <p class="text-stone-400">Leverage AI to generate captivating content, including copy, images, and short-form videos.</p>
+                    </div>
+                    <!-- Service Card 3 -->
+                    <div class="bg-stone-800 p-8 rounded-2xl shadow-lg border border-stone-700 hover:scale-105 transition-transform duration-300">
+                        <div class="mb-4">
+                            <svg class="h-10 w-10 text-purple-400 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Performance Analytics</h3>
+                        <p class="text-stone-400">Track and analyze campaign performance with real-time data to optimize your ROI.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-20 px-4">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="text-4xl md:text-5xl font-bold text-center mb-12">
+                    What Our Clients Say
+                </h2>
+                <div class="space-y-8">
+                    <!-- Testimonial 1 -->
+                    <div class="bg-stone-800 p-8 rounded-2xl shadow-lg border border-stone-700">
+                        <p class="text-lg text-stone-300 italic mb-4">
+                            "The Veo3 AI tool is a game-changer! We were able to generate high-quality video ads in minutes, saving us countless hours and thousands of dollars."
+                        </p>
+                        <p class="text-purple-400 font-semibold">- Jane Doe, Tech Startup CEO</p>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="bg-stone-800 p-8 rounded-2xl shadow-lg border border-stone-700">
+                        <p class="text-lg text-stone-300 italic mb-4">
+                            "Dove AI Labs helped us completely overhaul our digital presence. Their AI-driven strategies led to a 300% increase in lead generation in just three months."
+                        </p>
+                        <p class="text-purple-400 font-semibold">- John Smith, E-commerce Founder</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 px-4 bg-stone-900">
+            <div class="container mx-auto max-w-4xl text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    Ready to Transform Your Marketing?
+                </h2>
+                <p class="text-stone-400 mb-8 max-w-2xl mx-auto">
+                    Contact us today for a free consultation and see how AI can revolutionize your business.
+                </p>
+                <a href="mailto:info@doveailabs.com" class="btn-gradient px-8 py-3 rounded-full text-white font-semibold">
+                    Get in Touch
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 py-8 px-4 text-center text-stone-500">
+        <div class="container mx-auto">
+            <nav class="flex justify-center space-x-6 mb-4">
+                <a href="#services" class="hover:text-purple-400 transition-colors">Services</a>
+                <a href="#ai-video" class="hover:text-purple-400 transition-colors">AI Video</a>
+                <a href="#testimonials" class="hover:text-purple-400 transition-colors">Testimonials</a>
+                <a href="subscription.html" class="hover:text-purple-400 transition-colors">Pricing</a>
+                <a href="#contact" class="hover:text-purple-400 transition-colors">Contact</a>
+            </nav>
+            <p>&copy; 2025 Dove AI Labs. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu and AI Functionality -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Configuration
+            const API_BASE_URL = window.location.origin; // Automatically uses same domain
+            
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Form elements
+            const videoForm = document.getElementById('video-form');
+            const videoPrompt = document.getElementById('video-prompt');
+            const videoOutput = document.getElementById('video-output');
+            const loadingIndicator = document.getElementById('loading-indicator');
+            const resultContainer = document.getElementById('result-container');
+            const generatedVideo = document.getElementById('generated-video');
+            const copyMessage = document.getElementById('copy-message');
+            const generateBtn = document.getElementById('generate-btn');
+            const errorMessage = document.getElementById('error-message');
+            const errorText = document.getElementById('error-text');
+            const charCount = document.getElementById('char-count');
+
+            // Character counter
+            videoPrompt.addEventListener('input', () => {
+                charCount.textContent = videoPrompt.value.length;
+            });
+
+            // Show error message
+            function showError(message) {
+                errorText.textContent = message;
+                errorMessage.classList.remove('hidden');
+                setTimeout(() => {
+                    errorMessage.classList.add('hidden');
+                }, 5000);
+            }
+
+            // Generate video function
+            async function generateVideo(prompt) {
+                try {
+                    // Show loading state
+                    videoOutput.classList.remove('hidden');
+                    resultContainer.classList.add('hidden');
+                    loadingIndicator.classList.remove('hidden');
+                    generateBtn.disabled = true;
+                    generateBtn.textContent = 'Generating...';
+                    errorMessage.classList.add('hidden');
+
+                    const response = await fetch(`${API_BASE_URL}/api/generate-image`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ prompt })
+                    });
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(result.error || `Server error: ${response.status}`);
+                    }
+
+                    if (result.success && result.image) {
+                        generatedVideo.src = result.image;
+                        // Hide loading and show result
+                        loadingIndicator.classList.add('hidden');
+                        resultContainer.classList.remove('hidden');
+                    } else {
+                        throw new Error('Invalid response from server');
+                    }
+
+                } catch (error) {
+                    console.error('Error generating video:', error);
+                    
+                    // Hide loading
+                    loadingIndicator.classList.add('hidden');
+                    videoOutput.classList.add('hidden');
+                    
+                    // Show user-friendly error message
+                    let errorMsg = 'Failed to generate image. Please try again.';
+                    
+                    if (error.message.includes('Too many requests')) {
+                        errorMsg = 'Too many requests. Please wait a moment before trying again.';
+                    } else if (error.message.includes('Invalid request') || error.message.includes('Content not allowed')) {
+                        errorMsg = 'Please modify your prompt and try again.';
+                    } else if (error.message.includes('Service temporarily busy')) {
+                        errorMsg = 'Service is busy. Please try again in a few moments.';
+                    }
+                    
+                    showError(errorMsg);
+                } finally {
+                    generateBtn.disabled = false;
+                    generateBtn.textContent = 'Generate Video';
+                }
+            }
+
+            // Form submission
+            videoForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const prompt = videoPrompt.value.trim();
+                
+                if (!prompt) {
+                    showError('Please enter a description for your video.');
+                    return;
+                }
+                
+                if (prompt.length > 500) {
+                    showError('Description is too long. Please keep it under 500 characters.');
+                    return;
+                }
+
+                generateVideo(prompt);
+            });
+
+            // Copy link functionality
+            window.copyLink = async () => {
+                const link = generatedVideo.src;
+                if (link) {
+                    try {
+                        await navigator.clipboard.writeText(link);
+                        copyMessage.classList.remove('hidden');
+                        setTimeout(() => {
+                            copyMessage.classList.add('hidden');
+                        }, 2000);
+                    } catch (err) {
+                        console.error('Failed to copy:', err);
+                        // Fallback for older browsers
+                        const tempInput = document.createElement('input');
+                        document.body.appendChild(tempInput);
+                        tempInput.value = link;
+                        tempInput.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(tempInput);
+                        
+                        copyMessage.classList.remove('hidden');
+                        setTimeout(() => {
+                            copyMessage.classList.add('hidden');
+                        }, 2000);
+                    }
+                }
+            };
+        });
+    </script>
+</body>
+</html>
